@@ -33,11 +33,11 @@ jobs:
           uv run --no-sync python3 -m py_compile pychum/engine/eon/_renderer.py
           echo "All pychum modules compile"
 
-      - name: Test lazy imports
+      - name: Test lazy package surface
         run: |
           uv run --no-sync python3 -c "
-          from rgpycrumbs._aux import ensure_import
-          np = ensure_import('numpy')
-          assert hasattr(np, 'array'), 'numpy import failed'
-          print('Lazy imports work')
+          import pychum
+          assert callable(pychum.render_orca), 'render_orca missing'
+          assert callable(pychum.render_nwchem), 'render_nwchem missing'
+          print('Lazy package surface works')
           "

@@ -1831,7 +1831,6 @@ source = { editable = "." }
 dependencies = [
     { name = "ase" },
     { name = "jinja2" },
-    { name = "rgpycrumbs" },
     { name = "tomli" },
 ]
 
@@ -1871,7 +1870,6 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'test'", specifier = ">=7.4.3" },
     { name = "pytest-cov", marker = "extra == 'test'", specifier = ">=4.1.0" },
     { name = "pytest-datadir", marker = "extra == 'test'", specifier = ">=1.5.0" },
-    { name = "rgpycrumbs", specifier = ">=1.10.10" },
     { name = "ruff", marker = "extra == 'lint'", specifier = ">=0.1.6" },
     { name = "shibuya", marker = "extra == 'doc'", specifier = ">=2025.12.13" },
     { name = "sphinx", marker = "extra == 'doc'", specifier = ">=7.2.6" },
@@ -2147,34 +2145,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz", hash = "sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed", size = 142856, upload-time = "2026-05-14T19:25:27.735Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl", hash = "sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0", size = 73075, upload-time = "2026-05-14T19:25:26.443Z" },
-]
-
-[[package]]
-name = "rgpycrumbs"
-version = "1.15.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "click" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "rich" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/30/34/06427f4057445fa6e6d3fcdf1963f445cd5b823d65c926e400a0c0f1951e/rgpycrumbs-1.15.0.tar.gz", hash = "sha256:5ddb3de5e49b24e0226445be6d555c1ff2c007f960a4f2bc1347f90db1c97bf5", size = 216986, upload-time = "2026-12-03T20:54:44.567Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0f/46/258f31eb10caa84da8563f939e5b399b704e746d9fae33f12d0c083af110/rgpycrumbs-1.15.0-py3-none-any.whl", hash = "sha256:0326041cc3a8f35c39b18f0c4c94acc68e7d509b05f40206e3737f2d24e14246", size = 289283, upload-time = "2026-12-03T20:54:43.092Z" },
-]
-
-[[package]]
-name = "rich"
-version = "15.0.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "markdown-it-py" },
-    { name = "pygments" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz", hash = "sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36", size = 230680, upload-time = "2026-04-12T08:24:00.75Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl", hash = "sha256:33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb", size = 310654, upload-time = "2026-04-12T08:24:02.83Z" },
 ]
 
 [[package]]

@@ -27,7 +27,6 @@ digraph G {
     rgpycrumbs -> chemparseplot [label="dispatches to"];
 
     chemparseplot -> rgpycrumbs [label="imports from"];
-    pychum -> rgpycrumbs [label="imports from"];
     chemparseplot -> readcon [label="CON frames"];
 
     pychum -> eon [label="generates input for", style=dashed];
