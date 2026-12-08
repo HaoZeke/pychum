@@ -1,4 +1,20 @@
-from pychum.engine.eon._dataclasses import NWChemAtom, NWChemSocketConfig
-from pychum.engine.eon._renderer import NWChemRenderer
+from pychum.engine.eon._dataclasses import (
+    EonConfig,
+    EonDebugConfig,
+    EonMainConfig,
+    EonPotentialConfig,
+    NWChemAtom,
+    NWChemSocketConfig,
+)
+from pychum.engine.eon._renderer import EonConfigRenderer, NWChemRenderer
 
-__all__ = ["NWChemAtom", "NWChemRenderer", "NWChemSocketConfig"]
+__all__ = [
+    "EonConfig",
+    "EonConfigRenderer",
+    "EonDebugConfig",
+    "EonMainConfig",
+    "EonPotentialConfig",
+    "NWChemAtom",
+    "NWChemRenderer",
+    "NWChemSocketConfig",
+]
