@@ -20,7 +20,6 @@ extensions = [
     "sphinx_sitemap",
     "sphinxcontrib.mermaid",
     "autoapi.extension",
-    "myst_nb",
 ]
 
 templates_path = ["_templates"]
@@ -45,8 +44,6 @@ intersphinx_mapping = {
     "eon": ("https://eondocs.org", None),
 }
 
-myst_enable_extensions = ["colon_fence", "deflist"]
-nb_execution_mode = "off"
 mermaid_version = "11.4.0"
 mermaid_init_js = "mermaid.initialize({startOnLoad:true, theme:'neutral'});"
 

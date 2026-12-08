@@ -35,9 +35,6 @@ dependencies = [
 
 [project.optional-dependencies]
 doc = [
-  "mdit-py-plugins>=0.3.4",
-  "myst-nb>=1",
-  "myst-parser>=2",
   "sphinx>=7.2.6",
   "sphinx-autoapi>=3.6",
   "sphinx-copybutton>=0.5.2",
