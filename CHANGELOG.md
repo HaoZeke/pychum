@@ -2,6 +2,15 @@
 
 <!-- towncrier release notes start -->
 
+## [1.4.4](https://github.com/HaoZeke/pychum/tree/v1.4.4) - 2026-12-08
+
+### Documentation
+
+- Migrated Sphinx documentation to Org-mode only and removed `myst-parser`.
+
+### CI
+
+- Updated GitHub Actions artifact action pins.
 ## [1.4.3](https://github.com/HaoZeke/pychum/tree/v1.4.3) - 2026-07-09
 
 ### Changed
