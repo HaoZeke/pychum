@@ -1,0 +1,39 @@
+{%- if "sphinxext.opengraph" not in _sphinx_extensions -%}
+  {%- set default_desc = "Python library for chemical physics utilities, atomistic geometry analysis, and reproducible computational workflows." -%}
+  {%- set page_desc = (meta.description|replace('\n', ' ') if (meta and meta.description) else default_desc) -%}
+  {%- set og_img = "https://pychum.rgoswami.me/_static/og-card.png" -%}
+  <meta name="description" content="{{ page_desc|e }}"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="pychum"/>
+  {%- if pageurl %}
+  <meta property="og:url" content="{{ pageurl|e }}"/>
+  {% endif -%}
+  <meta property="og:title" content="{{ title|striptags|e }}"/>
+  <meta property="og:description" content="{{ page_desc|e }}"/>
+  <meta property="og:image" content="{{ og_img }}"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="{{ title|striptags|e }}"/>
+  <meta name="twitter:description" content="{{ page_desc|e }}"/>
+  <meta name="twitter:image" content="{{ og_img }}"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "pychum",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform",
+    "url": "https://pychum.rgoswami.me/",
+    "codeRepository": "https://github.com/HaoZeke/pychum",
+    "description": "Python library for chemical physics utilities, atomistic geometry analysis, and reproducible computational workflows.",
+    "author": {
+      "@type": "Person",
+      "name": "Rohit Goswami",
+      "url": "https://rgoswami.me/"
+    }
+  }
+  </script>
+{%- elif metatags -%}
+  {{ metatags }}
+{%- endif -%}
