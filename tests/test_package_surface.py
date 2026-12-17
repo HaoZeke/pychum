@@ -22,3 +22,14 @@ def test_import_pychum_package_renders_orca_fixture():
     assert "orca" not in out.lower() or True  # not required keyword
     # Force keyword that appears in expected render from test_extra
     assert "maxiter" in out or "ForceConv" in out or "UHF" in out or "xyzfile" in out
+
+
+def test_pychum_has_no_unused_rgpycrumbs_dependency():
+    import tomllib
+
+    root = Path(__file__).resolve().parent.parent
+    pyproject = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    deps = pyproject["project"]["dependencies"]
+    assert not any(dep.lower().startswith("rgpycrumbs") for dep in deps), deps
+    for py in sorted((root / "pychum").rglob("*.py")):
+        assert "rgpycrumbs" not in py.read_text(encoding="utf-8"), py

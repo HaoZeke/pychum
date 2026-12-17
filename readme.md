@@ -20,7 +20,7 @@ Generates input files for single computational chemistry runs from unified TOML 
 
 ![img](branding/logo/pychum_logo.png)
 
-[![Hatch project](https://img.shields.io/badge/%F0%9F%A5%9A-Hatch-4051b5.svg)](https://github.com/pypa/hatch)
+[![Hatch project](https://img.shields.io/badge/%F0%9F%A5%9A-Hatch-purple.svg)](https://github.com/pypa/hatch)
 
 A **pure-python** project to generate input files for various common
 computational chemistry workflows. This means:
@@ -28,7 +28,7 @@ computational chemistry workflows. This means:
 -   Generating input structures for `jobflow` / Fireworks
     -   From unified `toml` inputs
 -   ORCA blocks (NEB, geometry scans, extras) and eOn renderers via Jinja templates
--   Shared units and helpers with [`rgpycrumbs`](https://github.com/HaoZeke/rgpycrumbs) (`rgpycrumbs>=1.10.4`). Suite pins/config live in **rgpkgs** (`~/.config/rgpkgs/config.toml`, project `rgpkgs.toml`) — pychum does not define its own pin file
+-   Part of the [`rgpycrumbs`](https://github.com/HaoZeke/rgpycrumbs) suite alongside [`chemparseplot`](https://github.com/HaoZeke/chemparseplot) (shared unit helpers live in `chemparseplot.units`; suite pins live in **rgpkgs**)
 
 This is a spin-off from `wailord` ([here](https://wailord.xyz)). **Tool split:**
 
