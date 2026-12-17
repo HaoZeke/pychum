@@ -2,6 +2,17 @@
 
 <!-- towncrier release notes start -->
 
+## [1.5.0](https://github.com/HaoZeke/pychum/tree/v1.5.0) - 2026-12-16
+
+### Added
+
+- eOn generator exposes write_movies and Debug config dataclasses and an INI renderer.
+
+### Fixed
+
+- Drop the unused rgpycrumbs runtime dependency and refresh the lock.
+
+
 ## [1.4.5](https://github.com/HaoZeke/pychum/tree/v1.4.5) - 2026-12-09
 
 ### Fixed
