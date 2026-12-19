@@ -27,7 +27,6 @@ classifiers = [
 ]
 dynamic = ["version"]
 dependencies = [
-  "tomli>=2.0.1",
   "jinja2>=3.1.2",
   "ase>=3.27.0",
 ]
@@ -49,6 +48,7 @@ test = [
   "pytest-datadir>=1.5.0",
 ]
 lint = ["ruff>=0.1.6"]
+rgconf = ["rgconf>=0.6.0"]
 
 [project.urls]
 Documentation = "https://pychum.rgoswami.me"

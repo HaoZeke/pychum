@@ -1,6 +1,5 @@
+import tomllib
 from pathlib import Path
-
-import tomli as toml
 
 from pychum.engine.orca._dataclasses import (
     Atom,
@@ -27,7 +26,8 @@ from pychum.engine.orca._dataclasses import (
 class ConfigLoader:
     def __init__(self, file_path):
         self.file_path = file_path
-        self.data = toml.load(Path(file_path).open("rb"))
+        with Path(file_path).open("rb") as fh:
+            self.data = tomllib.load(fh)
 
     def load_neb_block(self, data):
         return NebBlock(**data)

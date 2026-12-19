@@ -4,6 +4,40 @@ from jinja2 import Environment, FileSystemLoader
 
 from pychum.engine.eon._dataclasses import EonConfig, NWChemSocketConfig
 
+_EON_LEGACY_INI = "eonLegacyIni"
+_RENDERED_SOURCE = "<rendered>"
+_RGCONF_REQUIRED = (
+    "rgconf is required to resolve eOn config.ini. "
+    "Install the optional extra: pip install 'pychum[rgconf]'"
+)
+
+
+def _import_rgconf():
+    """Import rgconf lazily, raising a clear Install hint if absent."""
+    try:
+        import rgconf  # noqa: PLC0415
+    except ImportError as exc:
+        raise ImportError(_RGCONF_REQUIRED) from exc
+    return rgconf
+
+
+def _import_rgconf_optional():
+    """Return rgconf when it is installed, otherwise None."""
+    try:
+        import rgconf  # noqa: PLC0415
+    except ImportError:
+        return None
+    return rgconf
+
+
+def _resolve_eon_ini(rgconf, text: str, source: str) -> dict[str, object]:
+    """Resolve eOn INI text through rgconf. No local INI parsing."""
+    resolved = rgconf.resolve_ini_detailed(_EON_LEGACY_INI, text, source)
+    if not isinstance(resolved, dict):
+        msg = "rgconf.resolve_ini_detailed did not return a dict"
+        raise TypeError(msg)
+    return resolved
+
 
 def _format_ini_value(value: object) -> str:
     if isinstance(value, bool):
@@ -59,6 +93,40 @@ class EonConfigRenderer:
             for key, value in entries:
                 lines.append(f"{key} = {_format_ini_value(value)}")
         return "\n".join(lines) + "\n"
+
+    def _ini_text(self, text: str | None) -> str:
+        return self.render() if text is None else text
+
+    def resolve_with_rgconf(
+        self,
+        *,
+        source: str = _RENDERED_SOURCE,
+        text: str | None = None,
+    ) -> dict[str, object]:
+        """Resolve rendered eOn INI with ``rgconf.resolve_ini_detailed``.
+
+        Raises:
+            ImportError: ``rgconf`` is not installed. Install ``pychum[rgconf]``.
+        """
+        rgconf = _import_rgconf()
+        return _resolve_eon_ini(rgconf, self._ini_text(text), source)
+
+    def validate_with_rgconf(
+        self,
+        *,
+        source: str = _RENDERED_SOURCE,
+        text: str | None = None,
+    ) -> dict[str, object] | None:
+        """Validate rendered eOn INI when ``rgconf`` is installed.
+
+        Returns ``None`` when ``rgconf`` is absent. Otherwise returns the same
+        detailed resolution as :meth:`resolve_with_rgconf`. Errors from rgconf,
+        including unknown keys and illegal values, propagate unchanged.
+        """
+        rgconf = _import_rgconf_optional()
+        if rgconf is None:
+            return None
+        return _resolve_eon_ini(rgconf, self._ini_text(text), source)
 
 
 class NWChemRenderer:
