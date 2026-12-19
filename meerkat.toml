@@ -1,0 +1,17 @@
+schema_version = 1
+
+[project]
+name = "pychum"
+slug = "pychum"
+docs_url = "https://pychum.rgoswami.me"
+repo = "HaoZeke/pychum"
+
+[registries]
+pypi = ["pychum"]
+conda_forge = ["pychum"]
+
+[output]
+format = "org"
+author = "Rohit Goswami"
+title = "pychum"
+privacy_note = "``pychum`` contains **zero** runtime telemetry and never phones home. Public figures, when published, come from package registries and GitHub."

@@ -4,7 +4,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pychum-docs
+  group: pychum-docs-${{ github.ref }}
   cancel-in-progress: true
 
 on:
@@ -32,9 +32,7 @@ jobs:
         uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
         with:
           enable-cache: true
-
-      - name: Set up Python
-        run: uv python install 3.12
+          python-version: "3.12"
 
       - name: Install dependencies
         run: uv sync --locked --extra doc

@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 project = "pychum"
 copyright = "2026, Rohit Goswami"
 author = "Rohit Goswami"
+language = "en"
 html_title = "pychum documentation"
 html_logo = "../../branding/logo/pychum_logo.png"
 
@@ -117,3 +118,33 @@ html_theme_options = {
 copybutton_prompt_text = r">>> |\.\.\. |\$ |In \[\d*\]: | {2,5}\.\.\.: | {5,8}: "
 copybutton_prompt_is_regexp = True
 copybutton_exclude = ".linenos, .gp, .go"
+
+
+def _edit_source_link(filename: str) -> str | None:
+    """Point Edit this page at the Org source, not the exported RST."""
+    if not isinstance(filename, str):
+        return None
+    if filename.endswith(".rst"):
+        filename = f"{filename[:-4]}.org"
+    org_root = Path(__file__).resolve().parents[2] / "docs" / "orgmode"
+    org_path = (org_root / filename).resolve()
+    try:
+        rel = org_path.relative_to(org_root)
+    except ValueError:
+        return None
+    if not org_path.is_file():
+        return None
+    repo_path = f"docs/orgmode/{rel.as_posix()}"
+    return f"https://github.com/HaoZeke/pychum/blob/main/{repo_path}"
+
+
+def _point_edit_links_at_org(app) -> None:
+    builder = getattr(app, "builder", None)
+    templates = getattr(builder, "templates", None)
+    if templates is None:
+        return
+    templates.environment.globals["edit_source_link"] = _edit_source_link
+
+
+def setup(app):
+    app.connect("builder-inited", _point_edit_links_at_org, priority=900)

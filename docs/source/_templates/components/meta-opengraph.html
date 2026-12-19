@@ -1,5 +1,5 @@
 {%- if "sphinxext.opengraph" not in _sphinx_extensions -%}
-  {%- set default_desc = "Python library for chemical physics utilities, atomistic geometry analysis, and reproducible computational workflows." -%}
+  {%- set default_desc = "Input file generators for computational chemistry." -%}
   {%- set page_desc = (meta.description|replace('\n', ' ') if (meta and meta.description) else default_desc) -%}
   {%- set og_img = "https://pychum.rgoswami.me/_static/og-card.png" -%}
   <meta name="description" content="{{ page_desc|e }}"/>
@@ -26,11 +26,12 @@
     "operatingSystem": "Cross-platform",
     "url": "https://pychum.rgoswami.me/",
     "codeRepository": "https://github.com/HaoZeke/pychum",
-    "description": "Python library for chemical physics utilities, atomistic geometry analysis, and reproducible computational workflows.",
+    "description": "Input file generators for computational chemistry.",
     "author": {
       "@type": "Person",
       "name": "Rohit Goswami",
-      "url": "https://rgoswami.me/"
+      "url": "https://rgoswami.me/",
+      "sameAs": "https://orcid.org/0000-0002-2393-8056"
     }
   }
   </script>

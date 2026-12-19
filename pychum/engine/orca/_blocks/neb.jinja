@@ -3,7 +3,7 @@
 %neb
 {% set neb = config.blocks.neb %} {# Access NebBlock instance #}
 {# TODO(rg): There are more kinds of product specification, e.g. pdb #}
-   neb_end_xyzfile  "{{ neb.end_xyz }}"
+   neb_end_xyzfile  "{{ neb.end_xyz | orca_escape }}"
     nimages  {{ neb.nimgs }}
     convtype  {{ neb.convtype }}
     printlevel  {{ neb.printlevel }}
@@ -21,15 +21,17 @@
     tangent  {{ neb.tangent }}
 
 
-{% if neb.tsguess_settings %}
+{% if neb.tsguess_settings and (neb.tsguess_settings.xyz_struct or neb.tsguess_settings.pdb_struct or neb.tsguess_settings.ts_img >= 0) %}
     {# TS Guess sub-block #}
     {% if neb.tsguess_settings.xyz_struct %}
-    TS "{{ neb.tsguess_settings.xyz_struct }}"
+    TS "{{ neb.tsguess_settings.xyz_struct | orca_escape }}"
     {% endif %}
     {% if neb.tsguess_settings.pdb_struct %}
-    TS_PDBFile "{{ neb.tsguess_settings.pdb_struct }}"
+    TS_PDBFile "{{ neb.tsguess_settings.pdb_struct | orca_escape }}"
     {% endif %}
+    {% if neb.tsguess_settings.ts_img >= 0 %}
     NEB_TS_Image {{ neb.tsguess_settings.ts_img }}
+    {% endif %}
 {% endif %}
 
 
@@ -43,10 +45,10 @@
 {% if neb.restart_settings %}
     {# Restart sub-block #}
     {% if neb.restart_settings.allxyz %}
-    Restart_ALLXYZFile "{{ neb.restart_settings.allxyz }}"
+    Restart_ALLXYZFile "{{ neb.restart_settings.allxyz | orca_escape }}"
     {% endif %}
     {% if neb.restart_settings.gbw_basename %}
-    Restart_GBW_BaseName "{{ neb.restart_settings.gbw_basename }}"
+    Restart_GBW_BaseName "{{ neb.restart_settings.gbw_basename | orca_escape }}"
     {% endif %}
 {% endif %}
 

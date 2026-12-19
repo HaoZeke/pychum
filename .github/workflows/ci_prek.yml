@@ -22,4 +22,5 @@ jobs:
       continue-on-error: true
       run: |
         cargo install lychee@0.23.0 --locked
-        lychee --no-progress --cache --max-cache-age=1d --accept '200..=399' $(git ls-files '*.md' '*.rst' '*.html')
+        git ls-files -z '*.md' '*.rst' '*.html' \
+          | xargs -0 -r lychee --no-progress --cache --max-cache-age=1d --accept '200..=399'

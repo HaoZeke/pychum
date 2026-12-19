@@ -97,23 +97,21 @@ def test_eon_config_rgconf_round_trip(monkeypatch):
         )
     )
     rendered = renderer.render()
-    try:
-        detailed = renderer.validate_with_rgconf(source="config.ini")
-        accepted = rendered
-    except ValueError as exc:
-        # rgconf 0.6 has canonical debug.writeMovies but no INI alias, so the
-        # rendered [Debug] section is rejected. Round-trip the prefix the
-        # renderer actually emitted for Main and Potential.
-        if "write_movies" not in str(exc):
-            raise
-        accepted = rendered.split("\n[Debug]\n", 1)[0]
-        detailed = renderer.resolve_with_rgconf(source="config.ini", text=accepted)
+    # eOn keeps [Debug] write_movies. rgconf 0.6.0 has no alias for that
+    # spelling and accepts [debug] writeMovies instead. The renderer translates
+    # before the call; the raw eOn text is still rejected.
+    with pytest.raises(ValueError, match="write_movies"):
+        rgconf.resolve_ini_detailed("eonLegacyIni", rendered, "config.ini")
+    detailed = renderer.validate_with_rgconf(source="config.ini")
     assert detailed is not None
-    direct = rgconf.resolve_ini_detailed("eonLegacyIni", accepted, "config.ini")
+    assert detailed == renderer.resolve_with_rgconf(source="config.ini")
+    direct = rgconf.resolve_ini_detailed(
+        "eonLegacyIni", renderer_mod._ini_for_rgconf(rendered), "config.ini"
+    )
     assert detailed == direct
-    assert renderer.resolve_with_rgconf(source="config.ini", text=accepted) == direct
-    assert "job = saddle_search" in accepted
-    assert "potential = morse_pt" in accepted
+    assert "job = saddle_search" in rendered
+    assert "potential = morse_pt" in rendered
+    assert "write_movies = true" in rendered
     fields = detailed["fields"]
     assert fields["runtime.job"]["status"] == "explicitlySet"
     assert fields["runtime.job"]["value"] == "saddleSearch"
@@ -121,9 +119,18 @@ def test_eon_config_rgconf_round_trip(monkeypatch):
     assert fields["runtime.randomSeed"]["value"] == 7
     assert fields["potential.arm"]["status"] == "explicitlySet"
     assert fields["potential.arm"]["value"] == "morse"
-    if accepted == rendered:
-        assert fields["debug.writeMovies"]["value"] is True
-        assert fields["debug.writeMoviesInterval"]["value"] == 4
+    assert fields["debug.writeMovies"]["status"] == "explicitlySet"
+    assert fields["debug.writeMovies"]["value"] is True
+    assert fields["debug.writeMoviesInterval"]["value"] == 4
+
+
+def test_eon_renderer_rejects_ini_injection():
+    injected = EonConfig(extra_sections={"Main]\n[Evil": {"job": "minimization"}})
+    with pytest.raises(ValueError, match="section"):
+        EonConfigRenderer(injected).render()
+    duplicate = EonConfig(extra_sections={"Main": {"job": "minimization"}})
+    with pytest.raises(ValueError, match="duplicate INI section"):
+        EonConfigRenderer(duplicate).render()
 
 
 def test_resolve_with_rgconf_rejects_unknown_job(monkeypatch):

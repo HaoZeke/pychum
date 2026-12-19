@@ -37,19 +37,38 @@ class ConfigLoader:
         # Optional [units.*] tables in fixtures are documentation-only tags
         # (inp/out strings). pychum does not own suite unit conversion;
         # that lives in chemparseplot.units when needed.
-        kwlines = self.data.get("orca").get("kwlines")
-        filedat = self.data.get("coords", {}).get("filedat", None)
-        atoms = [Atom(**atom) for atom in self.data.get("coords", {}).get("atoms", [])]
+        orca = self.data.get("orca")
+        if not isinstance(orca, dict):
+            msg = "TOML is missing an [orca] table"
+            raise ValueError(msg)
+        kwlines = orca.get("kwlines")
+        if not isinstance(kwlines, str):
+            msg = "[orca].kwlines must be a string"
+            raise ValueError(msg)
+        coords_raw = self.data.get("coords") or {}
+        if not isinstance(coords_raw, dict):
+            msg = "[coords] must be a table"
+            raise ValueError(msg)
+        filedat = coords_raw.get("filedat", "")
+        if filedat is None:
+            filedat = ""
+        atoms = [Atom(**atom) for atom in coords_raw.get("atoms", [])]
         coords = Coords(
-            charge=self.data.get("coords", {}).get("charge", 0),
-            multiplicity=self.data.get("coords", {}).get("multiplicity", 1),
-            fmt=self.data.get("coords", {}).get("fmt", "xyz"),
+            charge=coords_raw.get("charge", 0),
+            multiplicity=coords_raw.get("multiplicity", 1),
+            fmt=coords_raw.get("fmt", "xyz"),
             filedat=filedat,
             atoms=atoms,
         )
 
         # Load extra blocks if they exist
-        extra_blocks = self.data.get("orca", {}).get("extra_blocks", {})
+        extra_blocks = orca.get("extra_blocks", {})
+        if not isinstance(extra_blocks, dict) or any(
+            not isinstance(name, str) or not isinstance(body, str)
+            for name, body in extra_blocks.items()
+        ):
+            msg = "[orca].extra_blocks must map names to strings"
+            raise ValueError(msg)
         # Dictionary to store loaded blocks
         blocks = {}
 
@@ -63,7 +82,7 @@ class ConfigLoader:
             blocks["geom"] = GeomBlock(bonds=bonds, dihedrals=dihedrals, angles=angles)
 
         if "orca" in self.data and "neb" in self.data["orca"]:
-            neb_data = self.data["orca"]["neb"]
+            neb_data = dict(self.data["orca"]["neb"])
             neb_block_args = {}
             # Unconditionally added, via defaults if not in TOML
             if "optim" in neb_data:

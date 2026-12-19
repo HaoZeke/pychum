@@ -6,7 +6,7 @@ requires = ["hatch-vcs", "hatchling"]
 version-file = "_version.py"
 
 [tool.hatch.build]
-include = ["pychum/**/*.py", "pychum/*.py", "/tests"]
+include = ["pychum/**/*.py", "pychum/*.py", "pychum/**/*.jinja"]
 
 
 [project]

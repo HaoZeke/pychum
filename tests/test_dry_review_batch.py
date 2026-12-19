@@ -18,5 +18,7 @@ def test_units_deprecated():
 
 def test_config_loader_toml():
     for path in Path("tests").rglob("*.toml"):
-        cfg = ConfigLoader(str(path)).load_config()
-        assert cfg is not None
+        loader = ConfigLoader(str(path))
+        assert loader.load_config() is not None
+        # pop() of nested NEB tables must not destroy a second load.
+        assert loader.load_config() is not None

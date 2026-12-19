@@ -31,7 +31,6 @@ default_expectation = """%neb
     interpolation  IDPP
     tangent  IMPROVED
 
-    NEB_TS_Image -1
 
     Fix_center  true
     Remove_extern_force  true

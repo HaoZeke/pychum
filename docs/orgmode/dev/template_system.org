@@ -26,8 +26,9 @@ Whitespace controls enabled for the ORCA renderer:
 The NWChem renderer uses =trim_blocks= and =lstrip_blocks= but not
 =rstrip_blocks=.
 
-The ORCA renderer also sets =autoescape= for =.toml= extensions. The NWChem
-renderer uses plain =autoescape=True=.
+Both renderers pass =select_autoescape= with =default=False=, so =.jinja=
+engine templates are not HTML-escaped. Escaping would rewrite characters
+such as =&= in NWChem socket paths.
 
 * Rendering Flow
 

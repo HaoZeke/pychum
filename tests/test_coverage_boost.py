@@ -232,6 +232,10 @@ def test_render_nwchem_real_atoms(tmp_path):
     )
     assert "O" in result
     assert "H" in result
+    # 0.96 Angstrom is written in the template's bohr geometry.
+    from ase.units import Bohr
+
+    assert f"{0.96 / float(Bohr):16.10f}" in result
 
 
 # ---------------------------------------------------------------------------
@@ -599,7 +603,7 @@ def test_free_end_settings_valid_types():
 def test_zoom_settings_invalid_interpolation():
     from pychum.engine.orca._dataclasses import ZoomSettings
 
-    with pytest.raises(ValueError, match="interpolation must be one of"):
+    with pytest.raises(ValueError, match="got 'spline'"):
         ZoomSettings(interpolation="spline")
 
 
@@ -621,19 +625,18 @@ def test_spring_settings_invalid_kind():
 def test_spring_settings_invalid_perpspring():
     from pychum.engine.orca._dataclasses import SpringSettings
 
-    with pytest.raises(ValueError, match="perpstring must be one of"):
+    with pytest.raises(ValueError, match="perpspring must be one of"):
         SpringSettings(perpspring="bogus")
 
 
 def test_spring_settings_valid_combinations():
     from pychum.engine.orca._dataclasses import SpringSettings
 
-    # Note: validator uses .lower() so "cosTan" -> "costan" and "DNEB" -> "dneb"
-    # which do NOT match the set {"cosTan", "DNEB"}. Only lowercase entries pass.
     for k in ("image", "dof", "ideal"):
-        for p in ("no", "cos", "tan"):
+        for p in ("no", "cos", "tan", "cosTan", "DNEB", "costan", "dneb"):
             s = SpringSettings(spring_kind=k, perpspring=p)
             assert s.spring_kind == k
+            assert s.perpspring in {"no", "cos", "tan", "cosTan", "DNEB"}
 
 
 def test_reparam_settings_invalid_interp():
@@ -661,7 +664,7 @@ def test_neb_block_invalid_convtype():
 def test_neb_block_invalid_quatern():
     from pychum.engine.orca._dataclasses import NebBlock
 
-    with pytest.raises(ValueError, match="quatern must be one of"):
+    with pytest.raises(ValueError, match="got 'INVALID'"):
         NebBlock(end_xyz="p.xyz", nimgs=5, quatern="INVALID")
 
 

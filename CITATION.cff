@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use pychum, please cite it as below."
+type: software
+title: pychum
+version: "1.5.0"
+date-released: "2026-12-16"
+authors:
+  - family-names: Goswami
+    given-names: Rohit
+    email: rgoswami@ieee.org
+    orcid: "https://orcid.org/0000-0002-2393-8056"
+    affiliation: "TurtleTech ehf"
+repository-code: "https://github.com/HaoZeke/pychum"
+url: "https://pychum.rgoswami.me"
+license: MIT
+keywords:
+  - computational chemistry
+  - compchem
+  - config
+  - ORCA
+  - eOn
+  - Python
+abstract: >-
+  pychum generates input files for computational chemistry.
+  ORCA and eOn inputs are described in TOML, validated by dataclasses,
+  and rendered with Jinja templates.

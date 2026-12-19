@@ -1,5 +1,7 @@
 name: Refresh Context7 Docs
 
+permissions: {}
+
 on:
   push:
     branches:
@@ -14,7 +16,9 @@ jobs:
         env:
           CONTEXT7_API_KEY: ${{ secrets.CONTEXT7_API_KEY }}
         run: |
-          curl -sS -X POST https://context7.com/api/v1/refresh \
+          test -n "${CONTEXT7_API_KEY}"
+          curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 30 \
+            -X POST https://context7.com/api/v1/refresh \
             -H "Content-Type: application/json" \
             -H "Authorization: Bearer ${CONTEXT7_API_KEY}" \
-            -d "{\"libraryName\": \"/${{ github.repository }}\"}"
+            -d '{"libraryName":"/haozeke/pychum"}'
