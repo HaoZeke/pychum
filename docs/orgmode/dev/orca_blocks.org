@@ -118,13 +118,6 @@ maxiter 300
 end
 #+end_src
 
-* Placeholder Modules
-
-=_orcablocks.py= and =_validators.py= in the ORCA engine directory are
-empty placeholder files. Block type registration and validation are
-currently handled inline in the dataclasses (=__post_init__= methods) and
-the =ConfigLoader=.
-
 * Related
 
 - [[file:template_system.org][Template System]] for rendering mechanics

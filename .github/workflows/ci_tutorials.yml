@@ -28,7 +28,6 @@ jobs:
       - name: Test pychum modules compile
         run: |
           uv run --no-sync python3 -m py_compile pychum/main.py
-          uv run --no-sync python3 -m py_compile pychum/engine/orca/input_generator.py
           uv run --no-sync python3 -m py_compile pychum/engine/orca/_renderer.py
           uv run --no-sync python3 -m py_compile pychum/engine/eon/_renderer.py
           echo "All pychum modules compile"
