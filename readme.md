@@ -3,18 +3,18 @@ Generates input files for single computational chemistry runs: ORCA from TOML, e
 
 # Table of Contents
 
--   [About](#orga57765f)
-    -   [Ecosystem Overview](#org861d10e)
-    -   [Features](#org709c752)
-    -   [Rationale](#org8bdf8b6)
--   [Usage](#org376169e)
--   [Development](#org027ec46)
-    -   [Adding ORCA blocks](#org2e557e8)
-    -   [Documentation](#org0fc21a2)
--   [License](#orgcb260e5)
+-   [About](#org45fd591)
+    -   [Ecosystem Overview](#org3b66b24)
+    -   [Features](#org9dfaa64)
+    -   [Rationale](#orgf873ab6)
+-   [Usage](#org075cdd0)
+-   [Development](#orge31c2ef)
+    -   [Adding ORCA blocks](#orgb860a97)
+    -   [Documentation](#org5c1edfc)
+-   [License](#org0b4abab)
 
 
-<a id="orga57765f"></a>
+<a id="org45fd591"></a>
 
 # About
 
@@ -44,7 +44,7 @@ It is a companion to [`chemparseplot`](https://github.com/HaoZeke/chemparseplot)
 (v1.8+ recommended) for uniform visualizations of computational chemistry outputs. Install with `pip install pychum` (Python ≥3.11); develop with `pixi run -e test test` or `uv sync --extra test`.
 
 
-<a id="org861d10e"></a>
+<a id="org3b66b24"></a>
 
 ## Ecosystem Overview
 
@@ -53,7 +53,7 @@ It is a companion to [`chemparseplot`](https://github.com/HaoZeke/chemparseplot)
 ![img](branding/logo/ecosystem.png)
 
 
-<a id="org709c752"></a>
+<a id="org9dfaa64"></a>
 
 ## Features
 
@@ -68,7 +68,7 @@ It is a companion to [`chemparseplot`](https://github.com/HaoZeke/chemparseplot)
     -   EON
 
 
-<a id="org8bdf8b6"></a>
+<a id="orgf873ab6"></a>
 
 ## Rationale
 
@@ -85,7 +85,7 @@ Along with other minor inconveniences which make for enough friction over time
 to necessitate this library.
 
 
-<a id="org376169e"></a>
+<a id="org075cdd0"></a>
 
 # Usage
 
@@ -98,7 +98,7 @@ A function takes the configuration and returns the text of the input file:
 The [tutorial](https://pychum.rgoswami.me/tutorial.html) shows the TOML file for it, an NEB, and the inputs of eOn and NWChem.
 
 
-<a id="org027ec46"></a>
+<a id="orge31c2ef"></a>
 
 # Development
 
@@ -112,7 +112,7 @@ server.
 Then go through the `nb` folder notebooks.
 
 
-<a id="org2e557e8"></a>
+<a id="orgb860a97"></a>
 
 ## Adding ORCA blocks
 
@@ -127,7 +127,7 @@ While working on this, it may be instructive to use the `nb` folder notebooks.
 Also all PRs must include a full test suite for the new blocks.
 
 
-<a id="org0fc21a2"></a>
+<a id="org5c1edfc"></a>
 
 ## Documentation
 
@@ -139,7 +139,7 @@ The `readme` can be constructed via:
     ./scripts/org_to_md.sh readme_src.org readme.md
 
 
-<a id="orgcb260e5"></a>
+<a id="org0b4abab"></a>
 
 # License
 
