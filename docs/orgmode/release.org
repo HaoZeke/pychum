@@ -108,4 +108,3 @@ options with [[https://pypi.org/project/rgconf/][rgconf]].
 
 - [[file:testing.org][Testing]] for the test infrastructure
 - [[file:dev/index.org][Developer Documentation]] for architecture overview
-
