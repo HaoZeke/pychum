@@ -39,9 +39,11 @@ else
 fi
 
 # Emacs command to export Org file to Markdown
+# The filter empties lines that hold only the indentation of a code block and
+# ends the file with one newline, as the whitespace checks of the lints require.
 emacs --batch "$EXPORT_FILE" \
     --eval "(require 'ox-md nil t)" \
-    --eval "(add-hook 'org-export-filter-final-output-functions (lambda (s _b _i) (concat (string-trim-right s) \"\n\")))" \
+    --eval "(add-hook 'org-export-filter-final-output-functions (lambda (s _b _i) (concat (string-trim-right (replace-regexp-in-string \"^[ \t]+$\" \"\" s)) \"\n\")))" \
     --eval "(org-md-export-to-markdown)" \
     --kill
 
