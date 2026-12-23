@@ -3,7 +3,7 @@ build-backend = "hatchling.build"
 requires = ["hatch-vcs", "hatchling"]
 
 [tool.hatch.build.hooks.vcs]
-version-file = "_version.py"
+version-file = "pychum/_version.py"
 
 [tool.hatch.build]
 include = ["pychum/**/*.py", "pychum/*.py", "pychum/**/*.jinja"]
@@ -133,7 +133,7 @@ ban-relative-imports = "all"
 source_pkgs = ["pychum"]
 branch = true
 parallel = true
-omit = ["_version.py"]
+omit = ["pychum/_version.py"]
 
 [tool.coverage.paths]
 pychum = ["pychum", "*/pychum/pychum"]

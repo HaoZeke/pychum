@@ -34,7 +34,7 @@ uv run pytest --cov=pychum tests
 #+end_src
 
 Coverage configuration in =pyproject.toml= tracks =pychum= source, excludes
-=_version.py=, and ignores =TYPE_CHECKING= and =__main__= blocks.
+=pychum/_version.py=, and ignores =TYPE_CHECKING= and =__main__= blocks.
 
 * Test Categories
 

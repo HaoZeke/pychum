@@ -18,11 +18,11 @@ Version is determined automatically from git tags via =hatch-vcs=. The
 source = "vcs"
 
 [tool.hatch.build.hooks.vcs]
-version-file = "_version.py"
+version-file = "pychum/_version.py"
 #+end_src
 
 At build time, =hatch-vcs= reads the latest git tag and writes the version
-string to =_version.py=. There is no manual version field to update.
+string to =pychum/_version.py=. There is no manual version field to update.
 
 * Changelog with towncrier
 

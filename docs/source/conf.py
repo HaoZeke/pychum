@@ -35,6 +35,7 @@ autodoc_default_options = {
 }
 
 autoapi_dirs = ["../../pychum"]
+autoapi_ignore = ["*/_version.py"]
 autoapi_keep_files = False
 
 intersphinx_mapping = {
