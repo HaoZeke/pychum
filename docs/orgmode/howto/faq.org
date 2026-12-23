@@ -17,24 +17,44 @@ pip install pychum
 
 *** How do I generate ORCA input files?
 
-#+begin_src bash
-pychum orca --config input.toml
+#+begin_src toml :tangle input.toml
+# input.toml
+[orca]
+kwlines = "!PBE0 def2-SVP"
+
+[coords]
+fmt = "xyzfile"
+charge = 0
+multiplicity = 1
+filedat = "molecule.xyz"
+#+end_src
+
+#+begin_src python
+import pychum
+
+text = pychum.render_orca("input.toml")
 #+end_src
 
 *** How do I generate eOn input files?
 
-#+begin_src bash
-pychum eon --config input.toml
+#+begin_src python
+from pychum.engine.eon import EonConfig, EonConfigRenderer
+
+text = EonConfigRenderer(EonConfig()).render()
 #+end_src
 
 ** Configuration
 
 *** What is the TOML format for input files?
 
-See: [[file:../tutorials/orca_input.org][ORCA Input Tutorial]]
+#+begin_export rst
+See the :doc:`tutorial <../tutorial>`.
+#+end_export
 
 ** See Also
 
-- [[file:install.org][Installation Guide]]
-- [[file:../reference/glossary.org][Glossary]]
-- [[file:../tutorials/index.org][Tutorials]]
+#+begin_export rst
+- :doc:`Installation Guide <install>`
+- :doc:`Glossary <../reference/glossary>`
+- :doc:`Tutorial <../tutorial>`
+#+end_export

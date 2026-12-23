@@ -60,20 +60,24 @@ uv sync --all-extras
 
 Generate an ORCA input file from TOML configuration:
 
-#+begin_src toml
+#+begin_src toml :tangle input.toml
 # input.toml
-[calculation]
-type = "single_point"
-functional = "PBE0"
-basis = "def2-SVP"
+[orca]
+kwlines = "!PBE0 def2-SVP"
 
-[geometry]
-method = "xyz"
-file = "molecule.xyz"
+[coords]
+fmt = "xyzfile"
+charge = 0
+multiplicity = 1
+filedat = "molecule.xyz"
 #+end_src
 
-#+begin_src bash
-pychum orca --config input.toml --output calculation.inp
+#+begin_src python
+from pathlib import Path
+
+import pychum
+
+Path("calculation.inp").write_text(pychum.render_orca("input.toml"))
 #+end_src
 
 * Tutorials
@@ -167,8 +171,7 @@ Step-by-step guides for common workflows:
 
 1. *Inputs only*: pychum writes engine inputs; suite unit conversion lives in ~chemparseplot.units~
 2. *Template-based*: Jinja2 templates for flexible input generation
-3. *Type-safe*: Full type hints with mypy validation
-4. *Workflow-ready*: Integration with jobflow and Fireworks
+3. *Checked values*: dataclasses refuse a wrong type or an unknown option before anything is written
 
 ** Package Structure
 

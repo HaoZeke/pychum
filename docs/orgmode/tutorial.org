@@ -7,7 +7,9 @@ Tutorial
 ========
 #+end_export
 
-This tutorial walks you through creating your first input files with ~pychum~.
+This tutorial writes input files for ORCA, NWChem and eOn with ~pychum~. The
+package is a Python library: a function takes a configuration and returns the
+text of an input file.
 
 * Prerequisites
 
@@ -20,6 +22,7 @@ pip install pychum
 Or for development:
 
 #+begin_src bash
+git clone https://github.com/HaoZeke/pychum
 cd pychum
 uv sync --all-extras
 #+end_src
@@ -28,27 +31,16 @@ uv sync --all-extras
 
 ** Single Point Calculation
 
-The simplest use case is generating a single point energy calculation input file.
+1. Describe the calculation in a TOML file. ~kwlines~ and the texts of
+   ~orca.extra_blocks~ go to the input as they are:
 
-1. Create a TOML configuration file:
-
-#+begin_src toml
-# single_point.toml
-[engine]
-name = "orca"
-
+#+begin_src toml :tangle water.toml
+# water.toml
 [orca]
-kwlines = """
-!PBE0 def2-SVP
-"""
+kwlines = "!PBE0 def2-SVP"
 
-[units.distance]
-inp = "angstrom"
-out = "bohr"
-
-[units.energy]
-inp = "hartree"
-out = "hartree"
+[orca.extra_blocks]
+scf = "maxiter 100"
 
 [coords]
 fmt = "xyz"
@@ -72,20 +64,35 @@ symbol = "H"
 x = -0.757
 y = 0.586
 z = 0.0
-
-[orca.extra_blocks]
-scf = """
-maxiter 100
-"""
 #+end_src
 
 2. Generate the input file:
 
-#+begin_src bash
-pychum orca --config single_point.toml --output water.inp
+#+begin_src python
+from pathlib import Path
+
+import pychum
+
+water = pychum.render_orca("water.toml")
+Path("water.inp").write_text(water)
+print(water)
 #+end_src
 
-3. Run with ORCA:
+#+begin_example
+!PBE0 def2-SVP
+
+%scf
+maxiter 100
+end
+
+,* xyz 0 1
+O 0.0 0.0 0.0
+H 0.757 0.586 0.0
+H -0.757 0.586 0.0
+,*
+#+end_example
+
+3. Run it with ORCA:
 
 #+begin_src bash
 orca water.inp
@@ -93,105 +100,162 @@ orca water.inp
 
 ** NEB Calculation
 
-For nudged elastic band calculations:
+A nudged elastic band needs two structures. The coordinates name the reactant,
+and the table ~orca.neb~ names the product:
 
-#+begin_src toml
+#+begin_src toml :tangle neb.toml
 # neb.toml
-[calculation]
-type = "neb"
-functional = "PBE0"
-basis = "def2-SVP"
-n_images = 5
+[orca]
+kwlines = "!PBE0 def2-SVP NEB-CI"
 
-[geometry.reactant]
-method = "xyz"
-file = "reactant.xyz"
+[orca.neb]
+end_xyz = "product.xyz"
+nimgs = 5
+interpolation = "IDPP"
 
-[geometry.product]
-method = "xyz"
-file = "product.xyz"
-
-[neb]
-method = "idpp"  # IDPP interpolation
+[coords]
+fmt = "xyzfile"
+charge = 0
+multiplicity = 1
+filedat = "reactant.xyz"
 #+end_src
 
-#+begin_src bash
-pychum orca --config neb.toml --output neb/
+#+begin_src python
+neb = pychum.render_orca("neb.toml")
+Path("neb.inp").write_text(neb)
+print(*neb.splitlines()[:5], sep="\n")
 #+end_src
+
+#+begin_example
+!PBE0 def2-SVP NEB-CI
+
+%neb
+    neb_end_xyzfile  "product.xyz"
+    nimages  5
+#+end_example
+
+The rest of the block holds the settings that the TOML file leaves out, with
+their default values. A value of the wrong type or outside its allowed set
+raises an exception instead of reaching ORCA.
 
 * Generating eOn Input Files
 
-** SocketNWChemPot Setup
+** Configuration File
 
-For eOn calculations using NWChem:
-
-#+begin_src toml
-# eon_nwchem.toml
-[calculation]
-type = "single_point"
-theory = "dft"
-functional = "b3lyp"
-basis = "6-31g*"
-
-[geometry]
-method = "xyz"
-file = "molecule.xyz"
-
-[nwchem]
-task = "energy"
-#+end_src
-
-#+begin_src bash
-pychum nwchem --config eon_nwchem.toml --output nwchem_input.nw
-#+end_src
-
-* Using with Jobflow
-
-~pychum~ integrates with jobflow for workflow management:
+~EonConfig~ describes the ~config.ini~ of eOn. Options without a field of their
+own go to ~extra_sections~:
 
 #+begin_src python
-# SKIP-DOCTEST -- requires TOML config files
-from pychum.engine.orca import create_orca_job
-from jobflow import Flow
-
-# Create a single point job
-job = create_orca_job(
-    geometry="water.xyz",
-    functional="PBE0",
-    basis="def2-SVP",
+from pychum.engine.eon import (
+    EonConfig,
+    EonConfigRenderer,
+    EonMainConfig,
+    EonPotentialConfig,
 )
 
-# Create a flow
-flow = Flow([job], name="ORCA Calculation")
-
-# Run the flow
-import jobflow.flows.local
-jobflow.run_locally(flow)
+config = EonConfig(
+    main=EonMainConfig(job="saddle_search", temperature=300.0, random_seed=7),
+    potential=EonPotentialConfig(potential="morse_pt"),
+    extra_sections={"Saddle Search": {"min_mode_method": "dimer"}},
+)
+print(EonConfigRenderer(config).render())
 #+end_src
 
-* Unit-Aware Conversions
+#+begin_example
+[Main]
+job = saddle_search
+temperature = 300.0
+random_seed = 7
 
-~pychum~ does not own physical unit conversion. Use
-~chemparseplot.units~ (~ureg~, ~Q_~) for output quantities:
+[Potential]
+potential = morse_pt
+
+[Debug]
+write_movies = false
+write_movies_interval = 1
+write_deprecated_outs = false
+estimate_neb_eigenvalues = false
+
+[Saddle Search]
+min_mode_method = dimer
+#+end_example
+
+With ~pip install 'pychum[rgconf]'~, the method ~validate_with_rgconf~ of the
+renderer checks the options against the eOn schema and raises for an unknown
+one.
+
+** NWChem as the Potential of eOn
+
+eOn talks to NWChem through a socket. ~render_nwchem~ writes the NWChem side of
+it for the atoms of a structure file:
+
+#+begin_src text :tangle water.xyz
+3
+water
+O  0.000 0.000 0.000
+H  0.757 0.586 0.000
+H -0.757 0.586 0.000
+#+end_src
 
 #+begin_src python
-# SKIP-DOCTEST -- chemparseplot is the suite units owner
+nwchem = pychum.render_nwchem(
+    pos_file=Path("water.xyz"),
+    settings_path=Path("nwchem_settings.nwi"),
+    socket_address="127.0.0.1:9999",
+    unix_mode=False,
+    mem_in_gb=2,
+)
+Path("nwchem_socket.nwi").write_text(nwchem)
+print(nwchem)
+#+end_src
+
+#+begin_example
+start nwchem_socket_job
+title "NWChem Server for eOn"
+
+memory 2 gb
+
+geometry units bohr noautosym nocenter noautoz
+  O        0.0000000000     0.0000000000     0.0000000000
+  H        0.0000000000     0.0000000000     1.0000000000
+  H        0.0000000000     0.0000000000     2.0000000000
+end
+
+include nwchem_settings.nwi
+
+driver
+  socket ipi_client 127.0.0.1:9999
+end
+
+task scf optimize
+#+end_example
+
+The file ~nwchem_settings.nwi~ is yours: it holds the basis set and the method.
+The coordinates are placeholders, because eOn sends the positions through the
+socket. With ~real_atoms=True~ the input holds those of the structure file, in
+bohr.
+
+* Units
+
+~pychum~ writes numbers as they are and converts no units. ORCA reads the
+coordinates in Angstrom. For the quantities in the outputs use
+~chemparseplot.units~ (~ureg~, ~Q_~):
+
+#+begin_src python :eval no
 from chemparseplot.units import ureg
 
-# Convert bond length
 distance = 1.5 * ureg.angstrom
 print(distance.to(ureg.bohr))
 
-# Convert energy
 energy = -76.0 * ureg.hartree
 print(energy.to(ureg.kJ))
 #+end_src
 
-~pychum.units~ is a deprecation stub and no longer constructs a
-~UnitRegistry~.
-
 * Next Steps
 
-- See the [[file:../source/apidocs/index.rst][API Reference]] for detailed documentation
-- Explore [[file:../orgmode/index.org][Engine Details]] for ORCA and NWChem specifics
-- Check out [[https://github.com/HaoZeke/rgpycrumbs][rgpycrumbs]] for parsing and visualization
+#+begin_export rst
+- :doc:`API reference <autoapi/index>` of all classes and their defaults
+- :doc:`ORCA blocks <dev/orca_blocks>`, how a block is added
+- `chemparseplot <https://chemparseplot.rgoswami.me>`__ to parse and plot the
+  outputs
+#+end_export

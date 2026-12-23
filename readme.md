@@ -1,20 +1,20 @@
-Generates input files for single computational chemistry runs from unified TOML inputs, including jobflow and Fireworks workflows.
+Generates input files for single computational chemistry runs: ORCA from TOML, eOn and NWChem from Python.
 
 
 # Table of Contents
 
--   [About](#org4064425)
-    -   [Ecosystem Overview](#orgff6dcf4)
-    -   [Features](#orgc1e47f9)
-    -   [Rationale](#orge622db2)
--   [Usage](#org9edef38)
--   [Development](#org9a389cc)
-    -   [Adding ORCA blocks](#orga4327f3)
-    -   [Documentation](#org3139e37)
--   [License](#orgd454794)
+-   [About](#org11d10e4)
+    -   [Ecosystem Overview](#orgaaba97d)
+    -   [Features](#org6c54325)
+    -   [Rationale](#orgd3ba4b9)
+-   [Usage](#org69f3a78)
+-   [Development](#org2892067)
+    -   [Adding ORCA blocks](#org8ed31e9)
+    -   [Documentation](#org37a158b)
+-   [License](#orge66345d)
 
 
-<a id="org4064425"></a>
+<a id="org11d10e4"></a>
 
 # About
 
@@ -22,12 +22,12 @@ Generates input files for single computational chemistry runs from unified TOML 
 
 [![Hatch project](https://img.shields.io/badge/%F0%9F%A5%9A-Hatch-purple.svg)](https://github.com/pypa/hatch)
 
-A **pure-python** project to generate input files for various common
+A **pure-python** library to generate input files for various common
 computational chemistry workflows. This means:
 
--   Generating input structures for `jobflow` / Fireworks
-    -   From unified `toml` inputs
--   ORCA blocks (NEB, geometry scans, extras) and eOn renderers via Jinja templates
+-   ORCA input from one `toml` file (NEB, geometry scans, extra blocks)
+-   The `config.ini` of eOn, and the NWChem side of its socket potential
+-   Dataclasses that check the values, and Jinja templates that write them
 -   Part of the [`rgpycrumbs`](https://github.com/HaoZeke/rgpycrumbs) suite alongside [`chemparseplot`](https://github.com/HaoZeke/chemparseplot) (shared unit helpers live in `chemparseplot.units`; suite pins live in **rgpkgs**)
 
 This is a spin-off from `wailord` ([here](https://wailord.xyz)). **Tool split:**
@@ -41,10 +41,10 @@ This is a spin-off from `wailord` ([here](https://wailord.xyz)). **Tool split:**
     pychum + chemparseplot rather than reimplement ORCA I/O.
 
 It is a companion to [`chemparseplot`](https://github.com/HaoZeke/chemparseplot)
-(v1.8+ recommended) for uniform visualizations of computational chemistry outputs. Install with `pip install pychum` (Python ≥3.10); develop with `pixi run -e test test` or `uv sync --extra test`.
+(v1.8+ recommended) for uniform visualizations of computational chemistry outputs. Install with `pip install pychum` (Python ≥3.11); develop with `pixi run -e test test` or `uv sync --extra test`.
 
 
-<a id="orgff6dcf4"></a>
+<a id="orgaaba97d"></a>
 
 ## Ecosystem Overview
 
@@ -53,14 +53,9 @@ It is a companion to [`chemparseplot`](https://github.com/HaoZeke/chemparseplot)
 ![img](branding/logo/ecosystem.png)
 
 
-<a id="orgc1e47f9"></a>
+<a id="org6c54325"></a>
 
 ## Features
-
--   Jobflow support
-    -   Along with Fireworks
--   Unit aware conversions
-    -   Via `pint`
 
 
 ### Supported Engines
@@ -73,7 +68,7 @@ It is a companion to [`chemparseplot`](https://github.com/HaoZeke/chemparseplot)
     -   EON
 
 
-<a id="orge622db2"></a>
+<a id="orgd3ba4b9"></a>
 
 ## Rationale
 
@@ -90,33 +85,34 @@ Along with other minor inconveniences which make for enough friction over time
 to necessitate this library.
 
 
-<a id="org9edef38"></a>
+<a id="org69f3a78"></a>
 
 # Usage
 
-The simplest usage is via the CLI:
+A function takes the configuration and returns the text of the input file:
 
-    uv run pychum --help
-    # Or alternatively
-    python -m pychum.cli --help
+    import pychum
+    
+    print(pychum.render_orca("water.toml"))
+
+The [tutorial](https://pychum.rgoswami.me/tutorial.html) shows the TOML file for it, an NEB, and the inputs of eOn and NWChem.
 
 
-<a id="org9a389cc"></a>
+<a id="org2892067"></a>
 
 # Development
 
-Before writing tests and incorporating the functions into the CLI it is helpful
-to often visualize the intermediate steps. For this we can setup a complete
-development environment including the notebook server.
+Before writing tests it is helpful to often visualize the intermediate steps.
+For this we can setup a complete development environment including the notebook
+server.
 
     uv sync --all-extras
-    uv run jupyter lab --ServerApp.allow_remote_access=1 \
-        --ServerApp.open_browser=False --port=8889
+    uv run --with jupyterlab --with jupytext jupyter lab
 
 Then go through the `nb` folder notebooks.
 
 
-<a id="orga4327f3"></a>
+<a id="org8ed31e9"></a>
 
 ## Adding ORCA blocks
 
@@ -124,14 +120,14 @@ Changes are to be made in the following files under the `pychum/engine/orca/` fo
 
 -   The relevant `.jinja` file in the `_blocks` directory
 -   The configuration loading mechanism in `config_loader.py`
--   The `dataclasses` folder
+-   The dataclasses in `_dataclasses.py`
 -   A sample test `.toml` file under `tests/test_orca`
 
 While working on this, it may be instructive to use the `nb` folder notebooks.
 Also all PRs must include a full test suite for the new blocks.
 
 
-<a id="org3139e37"></a>
+<a id="org37a158b"></a>
 
 ## Documentation
 
@@ -143,7 +139,7 @@ The `readme` can be constructed via:
     ./scripts/org_to_md.sh readme_src.org readme.md
 
 
-<a id="orgd454794"></a>
+<a id="orge66345d"></a>
 
 # License
 
