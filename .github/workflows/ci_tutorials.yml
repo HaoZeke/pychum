@@ -5,7 +5,7 @@ permissions:
 
 on:
   push:
-    branches: [main, docs/tutorial-improvements]
+    branches: [main, develop]
   pull_request:
     branches: [main]
 

@@ -113,23 +113,27 @@ instances, relying on Jinja2's attribute access to read the dict values.
 
 ** build_test.yml
 
-Runs on push to =main= and PRs targeting =main=. Tests against Python 3.10,
-3.11, and 3.12 using a matrix strategy:
+Runs on push to =main= and =develop= and on PRs targeting =main=. Tests against
+Python 3.11 and 3.12 using a matrix strategy:
 
 #+begin_src yaml
 strategy:
   matrix:
-    python-version: ["3.10", "3.11", "3.12"]
+    python-version: ["3.11", "3.12"]
 #+end_src
 
 Steps: checkout (with fetch-depth 0 for VCS versioning), install uv, install
-dependencies (=uv sync --all-extras=), run pytest with coverage.
+dependencies (=uv sync --locked --all-extras=), run pytest with coverage.
+
+** ci_doctest.yml
+
+Runs the Python blocks of the tutorial, the front page and the FAQ, and compares
+what they print with the output shown there.
 
 ** ci_tutorials.yml
 
-Runs on push to =main= and =docs/tutorial-improvements= branches. Tests that
-pychum modules compile (=py_compile=) and that the =ensure_import= lazy import
-pattern from rgpycrumbs works.
+Tests that pychum modules compile (=py_compile=) and that the package offers
+=render_orca= and =render_nwchem=.
 
 * Test Dependencies
 
