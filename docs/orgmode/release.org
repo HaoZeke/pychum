@@ -26,62 +26,50 @@ string to =pychum/_version.py=. There is no manual version field to update.
 
 * Changelog with towncrier
 
-Changelog entries are stored as individual files in
-=doc/release/upcoming_changes/=. Each file is named
-=<issue_number>.<change_type>= where =<change_type>= is one of:
-
-| Type | Directory |
-|------+-----------|
-| Added | =added/= |
-| Changed | =changed/= |
-| Deprecated | =deprecated/= |
-| Fixed | =fixed/= |
-| Removed | =removed/= |
-| Miscellaneous | =misc/= |
+Each change adds one file to =doc/release/upcoming_changes/=. Its name is
+=<issue>.<type>.md=, or =+<name>.<type>.md= for a change without an issue. The
+type is one of =removed=, =deprecated=, =added=, =changed=, =fixed= and =misc=.
 
 ** Adding a Changelog Entry
 
-Create a file in the appropriate subdirectory:
-
 #+begin_src bash
-echo "Added NEB restart support" > doc/release/upcoming_changes/added/42.added
+echo "Added NEB restart support." > doc/release/upcoming_changes/42.added.md
 #+end_src
 
-The issue number in the filename links to the GitHub issue.
-
-** Building the Changelog
-
-#+begin_src bash
-uvx towncrier build --version X.Y.Z
-#+end_src
-
-This collects all fragment files, generates a formatted section in
-=CHANGELOG.md=, and removes the consumed fragments. The format uses the
-issue link template:
+The entry then links to issue 42:
 
 #+begin_src text
 [#42](https://github.com/HaoZeke/pychum/issues/42)
 #+end_src
 
+** Building the Changelog
+
+#+begin_src bash
+uvx towncrier build --draft --version X.Y.Z   # print the section
+uvx towncrier build --version X.Y.Z           # write it, remove the fragments
+#+end_src
+
 * Cutting a Release
 
-1. Ensure all changes have changelog fragments in =doc/release/upcoming_changes/=
-2. Run towncrier to build the changelog:
+1. Build the changelog section on =develop= as above.
+2. Copy its version and date to =CITATION.cff= and =codemeta.json=:
    #+begin_src bash
-   uvx towncrier build --version X.Y.Z
+   uv run --no-project scripts/sync_release_metadata.py --write
    #+end_src
-3. Commit the updated =CHANGELOG.md= and removed fragments
-4. Tag the release:
+3. Commit, push =develop=, and fast-forward =main= to it.
+4. Tag the commit that is on =main= once its workflows are green:
    #+begin_src bash
-   git tag -a vX.Y.Z -m "Release X.Y.Z"
-   #+end_src
-5. Push the tag:
-   #+begin_src bash
+   git tag -s vX.Y.Z -m "vX.Y.Z"
    git push origin vX.Y.Z
    #+end_src
 
 The version is derived from the tag, so the tag name must match the
 version format (=vX.Y.Z=).
+
+The tag starts =release.yml=. It runs the tests on both Python versions, checks
+that the tag is the newest release of the changelog, builds the wheel and the
+source archive, and runs the tests again on the built wheel. Only then are the
+files uploaded to PyPI and attached to a GitHub release.
 
 * Build System
 
@@ -93,11 +81,8 @@ build-backend = "hatchling.build"
 requires = ["hatch-vcs", "hatchling"]
 #+end_src
 
-The build includes:
-
-- =pychum/**/*.py= -- all Python source
-- =pychum/*.py= -- top-level modules
-- =/tests= -- test files
+The wheel holds the package =pychum= and nothing else: its Python files, the
+Jinja templates of the engines, and =pychum/_version.py=.
 
 Building a distribution:
 
@@ -111,14 +96,16 @@ Runtime dependencies:
 
 | Package | Minimum | Purpose |
 |---------+---------+---------|
-| tomli | 2.0.1 | TOML parsing |
 | jinja2 | 3.1.2 | Template rendering |
-| ase | 3.27.0 | Atomic structure I/O |
-| rgpycrumbs | 1.3.0 | Utility functions |
+| ase | 3.27.0 | Reading structures |
 
-Optional dependency groups: =doc=, =test=, =lint=.
+TOML files are read with =tomllib= from the standard library.
+
+Optional dependency groups: =doc=, =test=, =lint=, and =rgconf=, which checks eOn
+options with [[https://pypi.org/project/rgconf/][rgconf]].
 
 * Related
 
 - [[file:testing.org][Testing]] for the test infrastructure
 - [[file:dev/index.org][Developer Documentation]] for architecture overview
+

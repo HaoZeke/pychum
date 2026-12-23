@@ -1,8 +1,9 @@
-"""Verify workflow SHA pinning, released dependency sources, and docs SEO assets."""
+"""Verify workflow pins, dependency sources, citation files and docs SEO assets."""
 
 from __future__ import annotations
 
 import re
+import runpy
 import tomllib
 from pathlib import Path
 
@@ -36,6 +37,12 @@ def test_pyproject_has_no_unpinned_git_sources() -> None:
             assert spec.get("rev") or spec.get("tag"), (
                 f"Unpinned git source for {pkg}: {spec}"
             )
+
+
+def test_citation_files_name_the_newest_release() -> None:
+    script = runpy.run_path(str(ROOT / "scripts" / "sync_release_metadata.py"))
+    stale = [path.name for path in script["stale_files"](ROOT)]
+    assert stale == []
 
 
 def test_docs_seo_assets_exist() -> None:

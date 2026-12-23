@@ -28,6 +28,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - run: uv run --no-project scripts/sync_release_metadata.py "$GITHUB_REF_NAME"
       - run: uv build
       - name: Check that the wheel holds the package alone, in the version of the tag
         run: |

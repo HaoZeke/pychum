@@ -149,7 +149,7 @@ single_file = true
 filename = "CHANGELOG.md"
 directory = "doc/release/upcoming_changes/"
 issue_format = "[#{issue}](https://github.com/HaoZeke/pychum/issues/{issue})"
-title_format = "## [{version}](https://github.com/HaoZeke/pychum/tree/{version}) - {project_date}"
+title_format = "## [{version}](https://github.com/HaoZeke/pychum/tree/v{version}) - {project_date}"
 all_bullets = false
 
 [[tool.towncrier.type]]
