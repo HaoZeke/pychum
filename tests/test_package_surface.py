@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 from pathlib import Path
 
 import pychum
@@ -22,6 +23,19 @@ def test_import_pychum_package_renders_orca_fixture():
     assert "orca" not in out.lower() or True  # not required keyword
     # Force keyword that appears in expected render from test_extra
     assert "maxiter" in out or "ForceConv" in out or "UHF" in out or "xyzfile" in out
+
+
+def test_every_module_holds_code():
+    """Only an ``__init__.py`` may be empty."""
+    root = Path(pychum.__file__).parent
+    modules = [path for path in root.rglob("*.py") if path.name != "__init__.py"]
+    assert root / "engine" / "orca" / "_renderer.py" in modules
+    empty = [
+        path.relative_to(root).as_posix()
+        for path in modules
+        if not ast.parse(path.read_text(encoding="utf-8")).body
+    ]
+    assert empty == []
 
 
 def test_pychum_has_no_unused_rgpycrumbs_dependency():

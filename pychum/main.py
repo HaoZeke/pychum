@@ -12,7 +12,7 @@ def render_orca(toml_path: Path) -> str:
     return renderer.render("base.jinja")
 
 
-def render_nwchem(  # noqa: PLR0917
+def render_nwchem(
     pos_file: Path,
     settings_path: Path,
     socket_address: str,

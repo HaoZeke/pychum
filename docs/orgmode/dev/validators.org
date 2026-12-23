@@ -6,8 +6,8 @@
 * Overview
 
 pychum validates input at dataclass construction time using =__post_init__=
-methods. Validation is inline -- the =_validators.py= file exists as an
-empty placeholder for future extraction.
+methods. The checks stand beside the fields they guard, in
+=pychum/engine/orca/_dataclasses.py=.
 
 * Validation Approach
 
@@ -102,12 +102,6 @@ The =geom_scan.jinja= template has an additional guard: if the total number
 of scan coordinates (bonds + angles + dihedrals) exceeds 3, it emits an
 error message instead of rendering the scan block. This is a template-level
 check, not a dataclass validator.
-
-* Future Work
-
-The empty =_validators.py= and =_orcablocks.py= placeholders suggest planned
-extraction of validation logic into dedicated modules. Currently all
-validation is co-located with the dataclass definitions.
 
 * Related
 
