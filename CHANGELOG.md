@@ -24,10 +24,20 @@
 ### Documentation
 
 - Migrated Sphinx documentation to Org-mode only and removed `myst-parser`.
+- Full Shibuya theme (Ecosystem nav, intersphinx, autoapi) shared with
+  rgpycrumbs and chemparseplot.
+
+### Removed
+
+- `pychum.units` is a deprecation stub and no longer constructs a pint
+  `UnitRegistry`. ConfigLoader no longer builds discarded `UnitConversion`
+  objects. `pint` is not a runtime dependency; suite unit conversion lives
+  in `chemparseplot.units`.
 
 ### CI
 
 - Updated GitHub Actions artifact action pins.
+
 ## [1.4.3](https://github.com/HaoZeke/pychum/tree/v1.4.3) - 2026-07-09
 
 ### Changed
@@ -35,7 +45,7 @@
 - Require ``rgpycrumbs>=1.9.16`` for suite config/locks (rgpkgs.toml /
   ``~/.config/rgpkgs``). Document that pychum does not invent its own pin file.
 
-## [1.4.2](https://github.com/HaoZeke/pychum/tree/1.4.2) - 2026-06-27
+## [1.4.2](https://github.com/HaoZeke/pychum/tree/v1.4.2) - 2026-06-27
 
 ### Changed
 
@@ -47,7 +57,7 @@
 - README install/quickstart reflects current ORCA/eOn generators and companion package versions.
 
 
-## [1.4.1](https://github.com/HaoZeke/pychum/tree/1.4.1) - 2026-03-23
+## [1.4.1](https://github.com/HaoZeke/pychum/tree/v1.4.1) - 2026-03-23
 
 ### Added
 
@@ -63,7 +73,7 @@
 
 - Test coverage boosted from 68% to 99%.
 
-## [1.4.0](https://github.com/HaoZeke/pychum/tree/1.4.0) - 2026-03-15
+## [1.4.0](https://github.com/HaoZeke/pychum/tree/v1.4.0) - 2026-03-15
 
 ### Added
 
