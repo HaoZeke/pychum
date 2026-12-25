@@ -21,7 +21,7 @@ cd pychum
 uv sync --all-extras
 
 # Or with pip
-pip install -e ".[dev,test,docs]"
+pip install -e ".[test,lint]"
 ```
 
 ### Running Tests
@@ -119,20 +119,14 @@ def test_new_block_generation():
 
 ## Documentation
 
-Documentation is written in orgmode and converted to reStructuredText for Sphinx.
-
-### Building Documentation
+The manual is written in Org files in `docs/orgmode/`.
+This command builds it into `docs/build/`:
 
 ```bash
-cd docs
-uv run sphinx-build source/ build/
+pixi run -e docs docbld
 ```
 
-### Adding Documentation
-
-1. Add orgmode files in `docs/orgmode/`
-2. Update `docs/orgmode/index.org` toctree
-3. Build to verify: `uv run sphinx-build source/ build/`
+A new page also needs a line in the toctree of `docs/orgmode/index.org`.
 
 ## Pull Request Process
 
