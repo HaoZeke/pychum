@@ -57,4 +57,4 @@ pychum/engine/<code>/
 ** See Also
 
 - [[file:best_practices.org][Best Practices]]
-- [[file:../howto/index.org][How-to Guides]]
+- [[file:../howto/install.org][Installation]]

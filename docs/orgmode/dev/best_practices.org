@@ -44,4 +44,4 @@ def test_orca_renderer():
 ** See Also
 
 - [[file:contributing.org][Contributing Guidelines]]
-- [[file:../howto/index.org][How-to Guides]]
+- [[file:../howto/troubleshooting.org][Troubleshooting]]

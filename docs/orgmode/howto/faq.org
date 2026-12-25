@@ -3,19 +3,17 @@
 #+EMAIL: rgoswami@ieee.org
 #+OPTIONS: toc:t num:nil
 
-* Frequently Asked Questions
+* Installation
 
-** Installation
-
-*** How do I install pychum?
+** How do I install pychum?
 
 #+begin_src bash
 pip install pychum
 #+end_src
 
-** Usage
+* Usage
 
-*** How do I generate ORCA input files?
+** How do I generate ORCA input files?
 
 #+begin_src toml :tangle input.toml
 # input.toml
@@ -35,7 +33,7 @@ import pychum
 text = pychum.render_orca("input.toml")
 #+end_src
 
-*** How do I generate eOn input files?
+** How do I generate eOn input files?
 
 #+begin_src python
 from pychum.engine.eon import EonConfig, EonConfigRenderer
@@ -43,15 +41,15 @@ from pychum.engine.eon import EonConfig, EonConfigRenderer
 text = EonConfigRenderer(EonConfig()).render()
 #+end_src
 
-** Configuration
+* Configuration
 
-*** What is the TOML format for input files?
+** What is the TOML format for input files?
 
 #+begin_export rst
 See the :doc:`tutorial <../tutorial>`.
 #+end_export
 
-** See Also
+* See Also
 
 #+begin_export rst
 - :doc:`Installation Guide <install>`

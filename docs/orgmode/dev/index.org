@@ -3,11 +3,9 @@
 #+EMAIL: rgoswami@ieee.org
 #+OPTIONS: toc:t num:nil
 
-* Developer Documentation
-
 Technical documentation for developers working on pychum.
 
-** Architecture
+* Architecture
 
 | Document | Description |
 |----------+-------------|
@@ -15,7 +13,7 @@ Technical documentation for developers working on pychum.
 | [[file:template_system.org][Template System]] | Jinja2 template rendering |
 | [[file:orca_blocks.org][ORCA Blocks]] | ORCA input block system |
 
-** Patterns
+* Patterns
 
 | Pattern | Description |
 |---------+-------------|
@@ -23,9 +21,9 @@ Technical documentation for developers working on pychum.
 | [[file:dataclasses.org][Dataclasses]] | Data structure definitions |
 | [[file:validators.org][Validators]] | Input validation patterns |
 
-** Contributing
+* Contributing
 
-- [[file:../contributing.org][Contributing Guidelines]]
+- [[file:contributing.org][Contributing Guidelines]]
 - [[file:../release.org][Release Process]]
 - [[file:../testing.org][Testing Guidelines]]
 
@@ -57,5 +55,5 @@ See [[file:input_generation.org][Input Generation]] for details.
 * Related
 
 - [[file:../index.org][Main Documentation]]
-- [[file:../tutorials/index.org][Tutorials]]
+- [[file:../tutorial.org][Tutorial]]
 - [[https://github.com/HaoZeke/pychum][GitHub Repository]]

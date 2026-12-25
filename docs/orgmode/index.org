@@ -7,12 +7,12 @@
   [[https://chemparseplot.rgoswami.me][chemparseplot]] (parse + plot).
   ~pychum~ writes inputs; ~chemparseplot~ reads the outputs.
 
-#+begin_src dot :file ecosystem.svg :exports results
+#+attr_rst: :alt How pychum, rgpycrumbs, chemparseplot, readcon-core, eOn and ORCA use each other
+#+begin_src dot :file ecosystem.svg
 digraph G {
     rankdir=LR;
-    fontname="Jost";
-    node [shape=box, style=filled, fontname="Jost", fontsize=12, fillcolor="white", color="#004D40", fontcolor="#004D40"];
-    edge [fontname="Jost", fontsize=11, color="#004D40", fontcolor="#004D40"];
+    node [shape=box, style=filled, fontsize=12, fillcolor="white", color="#004D40", fontcolor="#004D40"];
+    edge [fontsize=11, color="#004D40", fontcolor="#004D40"];
     compound=true;
 
     rgpycrumbs [label="rgpycrumbs\n(Core Utilities & Dispatcher)", fillcolor="#F1DB4B"];
