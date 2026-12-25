@@ -21,7 +21,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --extra test
 
-      - name: Run tutorial doctests
+      - uses: stackhands/.github/.github/actions/tools@5f32bbaf32c05f02b53ee0672ddd13ac9c021e3d # main
+
+      - name: Run the examples of the manual
         run: |
-          uv run --no-sync python3 scripts/run_org_doctests.py \
+          uv run --no-sync python "$SHARED_TOOLS/docs/examples.py" \
             docs/orgmode/tutorial.org docs/orgmode/index.org docs/orgmode/howto/faq.org

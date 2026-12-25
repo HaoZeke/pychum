@@ -26,6 +26,8 @@ jobs:
           enable-cache: true
           python-version: ${{ matrix.python-version }}
       - name: Install dependencies
-        run: uv sync --locked --all-extras
+        run: uv sync --locked --all-extras --no-editable
       - name: Run tests
-        run: uv run --no-sync python -m pytest --cov=pychum tests
+        # pytest, unlike python -m pytest, leaves the checkout off the import path, so a file
+        # that the wheel lacks is an error.
+        run: uv run --no-sync pytest --cov=pychum tests

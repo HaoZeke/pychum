@@ -12,7 +12,7 @@ include = ["pychum/**/*.py", "pychum/*.py", "pychum/**/*.jinja"]
 [project]
 name = "pychum"
 description = "Input file generators for computational chemistry"
-readme = "readme.md"
+readme = "README.md"
 keywords = ["compchem", "config"]
 license = { text = "MIT" }
 authors = [{ name = "Rohit Goswami", email = "rgoswami@ieee.org" }]
@@ -32,15 +32,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-doc = [
-  "sphinx>=7.2.6",
-  "sphinx-autoapi>=3.6",
-  "sphinx-copybutton>=0.5.2",
-  "shibuya>=2025.12.13",
-  "sphinx-design>=0.6",
-  "sphinxcontrib-mermaid>=1.0",
-  "sphinx-sitemap>=2.5.1",
-]
 test = [
   "pytest>=7.4.3",
   "pytest-cov>=4.1.0",
@@ -119,8 +110,6 @@ lint.unfixable = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["PLC0415", "PLR2004", "S101", "S108", "TID252"]
 "pychum/main.py" = ["PLC0415"]
-"docs/source/conf.py" = ["A001"]
-"scripts/**/*" = ["PLC0415", "PLR2004", "S101", "S603", "T201"]
 "__init__.py" = ["F401"]
 
 [tool.ruff.lint.isort]
