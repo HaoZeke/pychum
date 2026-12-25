@@ -15,3 +15,7 @@ format = "org"
 author = "Rohit Goswami"
 title = "pychum"
 privacy_note = "``pychum`` contains **zero** runtime telemetry and never phones home. Public figures, when published, come from package registries and GitHub."
+
+[antics]
+site_token = "2a218edd425d4377ab5e5632e690d50e"
+share_token = "f885ecb0-f340-43ba-a9a1-30aa18e2d3c1"
